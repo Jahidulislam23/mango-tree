@@ -20,11 +20,14 @@ const router= createBrowserRouter([
             },
             {
                 path:'/allPlants',
-                Component:AllPlants
+                Component:AllPlants,
+                loader:()=>fetch('http://localhost:5000/mango'),
+                hydrateFallbackElement:<Loader></Loader>,
             },
             {
                 path:'/addPlant',
-                Component:AddPlant
+                Component:AddPlant,
+                
             },
             {
                 path:'/myPlants',

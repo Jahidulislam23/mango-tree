@@ -12,15 +12,25 @@ const Register = () => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form)
-        const {email,password,...userProfile} = Object.fromEntries(formData.entries());
+        const {email,password,...restFormData} = Object.fromEntries(formData.entries());
 
         
-        console.log(email,password,userProfile)
+        // const userProfile = {
+        //     email,
+        //     ...rest,
+        // }
+        // console.log(email,password,userProfile)
 
         // create user in the firebase
         createUser(email,password)
         .then(result=>{
             console.log(result.user);
+            const userProfile={
+                email,
+                ...restFormData,
+                creationTime: result.user?.metadata?.creationTime,
+                lastSignInTime: result.user?.metadata?.lastSignInTime
+            }
             // save profile info in the db
             fetch('http://localhost:5000/users',{
                 method:'POST',
@@ -32,7 +42,7 @@ const Register = () => {
             .then(res=>res.json())
             .then(data=>{
                 if(data.insertedId){
-                                const Toast = Swal.mixin({
+            const Toast = Swal.mixin({
             toast: true,
             position: "top-end",
             showConfirmButton: false,

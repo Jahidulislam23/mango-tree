@@ -1,8 +1,26 @@
-import React from "react";
+import React, { use, useContext } from "react";
 import { NavLink, useNavigate } from "react-router";
+import { AuthContext } from "../context/AuthContext";
+
 
 const Navbar = () => {
+  const {handleLogOut,setUser} = useContext(AuthContext)
+  // console.log(handleLogOut)
+  const handleLogoutButton = () => {
+    
+    handleLogOut()
+    .then(()=>{
+      console.log('button logout hoice')
+                setUser(null)
+            })
+            .catch(error=>{
+                console.log(error)
+            })
+  }
   const navigate = useNavigate();
+const {user} = use(AuthContext)
+  // console.log(user)
+  const isUserExist = !!user
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -101,7 +119,28 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end gap-3">
-        <button
+        {
+                    isUserExist ? <>   <div className="dropdown ">
+                    <div tabIndex={0} className="pl-26">
+                    <img src= {user.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full " />
+                    </div>
+                    <ul
+                      tabIndex={0}
+                      className="menu menu-sm dropdown-content bg-base-100 rounded-box   w-40 p-2 shadow">
+                        <h2>{user.fullname}</h2>
+                      <h1>{user.email}</h1>
+
+                      <h1 className='text-2xl font-bold'></h1>
+                      <button type="button" onClick={handleLogoutButton} className="bg-blue-400 text-white px-3 py-2 rounded" >Logout</button>
+                    </ul>
+                  </div> </> :<>
+                    <button onClick={()=>navigate("/register")}  className="bg-green-400 text-black w-20 py-2 rounded">Register</button>
+                    <button onClick={()=>navigate("/login")} className="bg-green-400 text-black w-20 py-2 rounded">Login</button>
+                    
+                    </>
+                    
+        }
+        {/* <button
           onClick={() => navigate("/register")}
           className="bg-green-400 text-black w-20 py-2 rounded"
         >
@@ -115,7 +154,7 @@ const Navbar = () => {
         </button>
         <button className="bg-blue-400 text-white px-3 py-2 rounded">
           Logout
-        </button>
+        </button> */}
       </div>
     </div>
   );

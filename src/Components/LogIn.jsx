@@ -1,14 +1,58 @@
-import React from "react";
+import React, { use } from "react";
 import { NavLink } from "react-router";
+import { AuthContext } from "../context/AuthContext";
 
 const LogIn = () => {
+    const {loginUser,googleSignIn} = use(AuthContext)
+    const handleGoogleSignIn = () =>{
+        console.log('google diya sign in korci')
+        googleSignIn()
+        .then(result=>{
+            console.log(result)
+        })
+        .catch(error=>{
+            console.log(error)
+        })
+    }
+    const handleLogin = e => {
+        e.preventDefault()
+        const form = e.target;
+        const email = form.email.value;
+        const password = form.password.value;
+        console.log(email,password)
+        // firebase login 
+        loginUser(email,password)
+        .then(result=>{
+            console.log(result.user)
+            const loginInfo = {
+                email,
+                lastSignInTime:result?.user?.lastSignInTime
+            }
+
+            // update user to the firebase
+            fetch('http://localhost:5000/users',{
+                method:'PATCH',
+                headers:{
+                    'content-type':'application/json'
+                },
+                body:JSON.stringify(loginInfo)
+            })
+            .then(res=>res.json())
+            .then(data=>{
+                console.log('after update',data)
+            })
+        })
+        .catch(error=>{
+            console.log(error)
+        })
+    }
   return (
     <div className="w-full max-w-md p-4 rounded-md mx-auto mt-[50px] shadow sm:p-8 bg-gray-100 text-gray-800">
       <h2 className="mb-3 text-3xl font-semibold text-center">
         Login to your account
       </h2>
 
-      <form noValidate="" action="" className="space-y-8">
+      <form onSubmit={handleLogin} className="space-y-8">
         <div className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="email" className="block text-sm">
@@ -69,7 +113,7 @@ const LogIn = () => {
             >
               <path d="M16.318 13.714v5.484h9.078c-0.37 2.354-2.745 6.901-9.078 6.901-5.458 0-9.917-4.521-9.917-10.099s4.458-10.099 9.917-10.099c3.109 0 5.193 1.318 6.38 2.464l4.339-4.182c-2.786-2.599-6.396-4.182-10.719-4.182-8.844 0-16 7.151-16 16s7.156 16 16 16c9.234 0 15.365-6.49 15.365-15.635 0-1.052-0.115-1.854-0.255-2.651z"></path>
             </svg>
-            <h1>Login with Google</h1>
+            <h1 onClick={handleGoogleSignIn}>Login with Google</h1>
           </button>
         </div>
         <div className="my-6 space-y-4">

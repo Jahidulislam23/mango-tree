@@ -6,6 +6,8 @@ import AddPlant from "../Components/AddPlant";
 import MyPlants from "../Components/MyPlants";
 import LogIn from "../Components/LogIn";
 import Register from "../Components/Register";
+import Users from "../Components/Users";
+import Loader from "../Components/Loader"
 
 const router= createBrowserRouter([
     {
@@ -35,6 +37,12 @@ const router= createBrowserRouter([
             {
                 path:'/register',
                 Component:Register
+            },
+            {
+                path:'/users',
+                Component:Users,
+                loader:()=>fetch('http://localhost:5000/users'),
+                hydrateFallbackElement:<Loader></Loader>
             }
         ]
     }

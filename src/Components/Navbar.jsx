@@ -1,6 +1,7 @@
 import React, { use, useContext } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../context/AuthContext";
+import { Tooltip } from "react-tooltip";
 
 
 const Navbar = () => {
@@ -80,6 +81,7 @@ const {user} = use(AuthContext)
             </li>
           </ul>
         </div>
+        <img className="w-12 h-12 rounded-full " src="https://i.ibb.co/PzGxQ2SN/pexels-adones-bentulan-1782098895-28502222.jpg" alt="" />
         <a className="btn btn-ghost text-xl">Mango Tree</a>
       </div>
       <div className="navbar-center hidden lg:flex">
@@ -122,13 +124,16 @@ const {user} = use(AuthContext)
         {
                     isUserExist ? <>   <div className="dropdown ">
                     <div tabIndex={0} className="pl-26">
-                    <img src= {user.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full " />
+                    <img src= {user?.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full " />
                     </div>
                     <ul
                       tabIndex={0}
                       className="menu menu-sm dropdown-content bg-base-100 rounded-box   w-40 p-2 shadow">
-                        <h2>{user.fullname}</h2>
-                      <h1>{user.email}</h1>
+                        <h2>{user?.displayName}</h2>
+                      <h1>{user?.email}</h1>
+                      <Tooltip anchorSelect=".my-anchor-element" place="top">
+                        {user.email}
+                      </Tooltip>
 
                       <h1 className='text-2xl font-bold'></h1>
                       <button type="button" onClick={handleLogoutButton} className="bg-blue-400 text-white px-3 py-2 rounded" >Logout</button>

@@ -11,7 +11,9 @@ const MainLayout = () => {
                 <Outlet></Outlet>
             </div>
             
-            <Footer></Footer>
+            <div className='px-10 py-12'>
+                <Footer></Footer>
+            </div>
         </div>
     );
 };

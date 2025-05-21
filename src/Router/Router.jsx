@@ -8,7 +8,7 @@ import LogIn from "../Components/LogIn";
 import Register from "../Components/Register";
 import Users from "../Components/Users";
 import Loader from "../Components/Loader"
-
+import PlantDetails from "../Components/PlantDetails";
 const router= createBrowserRouter([
     {
         path:'/',
@@ -16,7 +16,9 @@ const router= createBrowserRouter([
         children:[
             {
                 path:'/home',
-                Component:Home
+                Component:Home,
+                loader:()=>fetch('http://localhost:5000/mango'),
+                hydrateFallbackElement:<Loader></Loader>,
             },
             {
                 path:'/allPlants',
@@ -31,11 +33,17 @@ const router= createBrowserRouter([
             },
             {
                 path:'/myPlants',
-                Component:MyPlants
+                Component:MyPlants,
             },
             {
                 path:'/login',
                 Component:LogIn,
+            },
+            {
+                path:'/plant/:id',
+                Component:PlantDetails,
+                loader:({params})=>fetch(`http://localhost:5000/mangos/${params.id}`),
+                hydrateFallbackElement:<Loader></Loader>
             },
             {
                 path:'/register',

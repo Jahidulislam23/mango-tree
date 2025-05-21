@@ -6,15 +6,85 @@ import Swal from 'sweetalert2';
 const Register = () => {
 
     const {createUser} = use(AuthContext)
-    console.log(createUser)
-
     const handleRegister = e =>{
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form)
-        const {email,password,...restFormData} = Object.fromEntries(formData.entries());
+        const {confirmPassword,email,password,...restFormData} = Object.fromEntries(formData.entries());
 
+        if(password.length < 6){
+             const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "error",
+                            title: "passWord must be euqal or greater then 6"
+                          });
+            return
+        }
         
+        if(!/[a-z]/.test(password)){
+             const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "error",
+                            title: "password must be contain lest one lower case letter"
+                          });
+            return
+        }
+        if(!/[A-Z]/.test(password)){
+             const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true,
+                            didOpen: (toast) => {
+                              toast.onmouseenter = Swal.stopTimer;
+                              toast.onmouseleave = Swal.resumeTimer;
+                            }
+                          });
+                          Toast.fire({
+                            icon: "error",
+                            title: "password must be contain lest one upper case letter"
+                          });
+            return
+        }
+         if(password !==confirmPassword){
+            const Toast = Swal.mixin({
+                          toast: true,
+                          position: "top-end",
+                          showConfirmButton: false,
+                          timer: 3000,
+                          timerProgressBar: true,
+                          didOpen: (toast) => {
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+                        }
+                        });
+                        Toast.fire({
+                          icon: "error",
+                          title: "password and confirm Password must be same"
+                        });
+          return
+      }
         // const userProfile = {
         //     email,
         //     ...rest,
@@ -105,7 +175,7 @@ const Register = () => {
 		<div className="space-y-2">
 			<div>
 
-                <button type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 text-gray-50">Register</button> 
+                <button type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 text-gray-50">Register</button>
 			</div>
 			<p className="px-6 text-sm text-center dark:text-gray-600">Don't have an account yet?
 				<NavLink to='/login' rel="noopener noreferrer" href="#" className="hover:underline text-red-600">Log In</NavLink>

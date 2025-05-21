@@ -8,8 +8,7 @@ const Home = () => {
     console.log(data)
     return (
         <div>
-            Home a asi
-            <div>
+            <div className='py-6'>
                 <HomeSlider></HomeSlider>
             </div>
             <div className='grid grid-cols-1 md:grid-cols-3 py-6'>

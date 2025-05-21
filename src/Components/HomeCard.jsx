@@ -1,7 +1,8 @@
 import React from "react";
+import { Link } from "react-router";
 
 const HomeCard = ({ card }) => {
-  const { photo,plan,description,health } = card;
+  const {_id, photo,plan,description,health } = card;
   return (
     <div>
       <div className="card bg-base-100 w-96 shadow-sm">
@@ -21,7 +22,7 @@ const HomeCard = ({ card }) => {
           </p>
           
           <div className="card-actions w-full">
-            <button className="btn w-full hover:text-white hover:bg-red-400">Buy Now</button>
+            <Link to={`/plant/${_id}`}><button className="btn w-full hover:bg-blue-500">View Details</button></Link>
           </div>
         </div>
       </div>

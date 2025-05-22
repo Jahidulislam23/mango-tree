@@ -9,6 +9,7 @@ import Register from "../Components/Register";
 import Users from "../Components/Users";
 import Loader from "../Components/Loader"
 import PlantDetails from "../Components/PlantDetails";
+import UpdateMyPlant from "../Components/UpdateMyPlant";
 const router= createBrowserRouter([
     {
         path:'/',
@@ -34,6 +35,13 @@ const router= createBrowserRouter([
             {
                 path:'/myPlants',
                 Component:MyPlants,
+            },
+            {
+                path:'/update/:id',
+                loader:({params})=> fetch(`http://localhost:5000/mangos/${params.id}`),
+                Component:UpdateMyPlant,
+                hydrateFallbackElement:<Loader></Loader>
+
             },
             {
                 path:'/login',

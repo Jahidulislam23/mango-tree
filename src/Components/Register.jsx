@@ -1,16 +1,24 @@
-import React, { use } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { NavLink } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 import Swal from 'sweetalert2';
+import { updateProfile } from 'firebase/auth';
 
 const Register = () => {
+  const [name, setUsername] = useState("");
+    const [photo, setImageUrl] = useState("");
 
-    const {createUser} = use(AuthContext)
+    const {createUser,user,setUser} = use(AuthContext)
     const handleRegister = e =>{
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form)
         const {confirmPassword,email,password,...restFormData} = Object.fromEntries(formData.entries());
+        // kaj vaki ase
+        // updateProfile(auth.currentUser,{name,photo})
+        // .then(()=>{
+        //               setUser({...user,name,photo})
+        //           })
 
         if(password.length < 6){
              const Toast = Swal.mixin({
@@ -85,6 +93,7 @@ const Register = () => {
                         });
           return
       }
+      
         // const userProfile = {
         //     email,
         //     ...rest,
@@ -93,8 +102,11 @@ const Register = () => {
 
         // create user in the firebase
         createUser(email,password)
+        
         .then(result=>{
             console.log(result.user);
+            // const user = result.user;
+            
             const userProfile={
                 email,
                 ...restFormData,
@@ -134,6 +146,10 @@ const Register = () => {
             console.log(error)
         })
     }
+    // useEffect(() => {
+    //   setUsername(localStorage.getItem("username") || "");
+    //   setImageUrl(localStorage.getItem("imageUrl") || "");
+    // }, []);
 
     return (
            <div className="flex flex-col  max-w-md p-6 rounded-md mx-auto mt-[100px] sm:p-10 bg-gray-100 text-black">

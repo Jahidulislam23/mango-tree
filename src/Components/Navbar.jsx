@@ -1,10 +1,31 @@
-import React, { use, useContext } from "react";
+import React, { use, useContext, useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../context/AuthContext";
 import { Tooltip } from "react-tooltip";
+import { CiDark } from "react-icons/ci";
+import { CiLight } from "react-icons/ci";
 
 
 const Navbar = () => {
+  const [theme,setTheme] = useState('light')
+  useEffect(()=>{
+    const savesTheme =localStorage.getItem('theme');
+    const systemPefersDark = window.matchMedia('(prefers-color-scheme:dark)').matches;
+    if(savesTheme){
+      setTheme(savesTheme);
+    }
+    else if(systemPefersDark){
+      setTheme('dark')
+    }
+  },[])
+  useEffect(()=>{
+    const html = document.documentElement;
+    html.setAttribute('data-theme',theme);
+    localStorage.setItem('theme',theme);
+  },[theme])
+  const toggleTheme = () =>{
+    setTheme(theme === 'light' ? 'dark' : 'light')
+  } 
   const {handleLogOut,setUser} = useContext(AuthContext)
   // console.log(handleLogOut)
   const handleLogoutButton = () => {
@@ -145,21 +166,22 @@ const {user} = use(AuthContext)
                     </>
                     
         }
-        {/* <button
-          onClick={() => navigate("/register")}
-          className="bg-green-400 text-black w-20 py-2 rounded"
+
+        <button 
+        onClick={toggleTheme}
+        aria-label={`switch to ${theme === 'dark' ? 'light' : 'dark'}mode`}
+        className=" dark:bg-gray-600 transition-colors"
         >
-          Register
+          {
+            theme === 'dark' ?(
+              <span ><CiDark size={30}/></span>
+            ):(
+              <span ><CiLight size={30}/></span>
+            )
+          }
         </button>
-        <button
-          onClick={() => navigate("/login")}
-          className="bg-green-400 text-black w-20 py-2 rounded"
-        >
-          Login
-        </button>
-        <button className="bg-blue-400 text-white px-3 py-2 rounded">
-          Logout
-        </button> */}
+        
+        
       </div>
     </div>
   );

@@ -52,17 +52,14 @@ const AddPlant = () => {
         if(type==="easy"){
             const sortedByPage = [...readLists].sort((a,b)=>a.totalPages-b.totalPages)
             setReadLists(sortedByPage)
-            console.log(sortedByPage)
         }
         if(type==="moderate"){
             const sortedByPage = [...readLists].sort((a,b)=>a.totalPages-b.totalPages)
             setReadLists(sortedByPage)
-            console.log(sortedByPage)
         }
         if(type==="difficult"){
             const sortedByPage = [...readLists].sort((a,b)=>a.totalPages-b.totalPages)
             setReadLists(sortedByPage)
-            console.log(sortedByPage)
         }
 
     }

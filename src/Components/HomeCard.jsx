@@ -5,7 +5,7 @@ const HomeCard = ({ card }) => {
   const {_id, photo,plan,description,health } = card;
   return (
     <div>
-      <div className="card bg-base-100 w-96 shadow-sm">
+      <div className="card bg-linear-to-r from-cyan-300 to-blue-300 w-96 shadow-sm">
         <figure>
           <img
             src={photo}
@@ -22,7 +22,7 @@ const HomeCard = ({ card }) => {
           </p>
           
           <div className="card-actions w-full">
-            <Link to={`/plant/${_id}`}><button className="btn w-full hover:bg-blue-500">View Details</button></Link>
+            <Link to={`/plant/${_id}`}><button className="btn bg-linear-to-bl from-violet-300 to-fuchsia-300 w-full text-white">View Details</button></Link>
           </div>
         </div>
       </div>

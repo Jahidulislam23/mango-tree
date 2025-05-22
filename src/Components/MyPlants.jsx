@@ -3,6 +3,7 @@ import { AuthContext } from '../context/AuthContext';
 import MyPlantCard from './MyPlantCard';
 
 const MyPlants = () => {
+
     const {user} = use(AuthContext)
     const [plant, setPlant] =useState([])
     // console.log(user?.email)
@@ -16,7 +17,15 @@ const MyPlants = () => {
     return (
         <div className='gap-6 space-y-6 py-10'>
             {
-                plant.map(plants=><MyPlantCard key={plants._id} plants={plants}></MyPlantCard>)
+                plant.map(plants=><MyPlantCard 
+                    key={plants._id} 
+                    plants={plants}
+                    plant={plant}
+                    setPlant={setPlant}
+                    
+                    >
+                    
+                    </MyPlantCard>)
             }
         </div>
     );

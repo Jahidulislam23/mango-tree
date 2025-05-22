@@ -6,7 +6,7 @@ const AllPlants = () => {
   const initialTree = useLoaderData();
   // const [users, setUsers] = useState(initialTree);
   // const {_id} = useState(initialTree)
-  console.log(initialTree);
+  // console.log(initialTree);
   return (
     <div className="overflow-x-auto">
       <table className="table">

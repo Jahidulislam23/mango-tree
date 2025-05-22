@@ -30,12 +30,13 @@ const AuthProvider = ({children}) => {
 
             const unsubscribe = onAuthStateChanged(auth,(currentUser)=>{
                 setUser(currentUser)
+                setLoading(false)
             })
             return ()=>{
                 unsubscribe()
             }
     },[])
-
+    console.log(user)
     const userInfo = {
         createUser,
         loginUser,
@@ -43,6 +44,7 @@ const AuthProvider = ({children}) => {
         googleSignIn,
         setUser,
         user,
+        loading
     }
 
     return (

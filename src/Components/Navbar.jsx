@@ -1,7 +1,7 @@
 import React, { use, useContext, useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../context/AuthContext";
-import { Tooltip } from "react-tooltip";
+// import { Tooltip } from "react-tooltip";
 import { CiDark } from "react-icons/ci";
 import { CiLight } from "react-icons/ci";
 
@@ -145,16 +145,16 @@ const {user} = use(AuthContext)
         {
                     isUserExist ? <>   <div className="dropdown ">
                     <div tabIndex={0} className="pl-26">
-                    <img src= {user?.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full " />
+                    <img src= {user?.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full tooltip" data-tip={user?.email} />
                     </div>
                     <ul
                       tabIndex={0}
                       className="menu menu-sm dropdown-content bg-base-100 rounded-box   w-40 p-2 shadow">
                         <h2>{user?.displayName}</h2>
                       <h1>{user?.email}</h1>
-                      <Tooltip anchorSelect=".my-anchor-element" place="top">
+                      {/* <Tooltip anchorSelect=".my-anchor-element" place="top">
                         {user.email}
-                      </Tooltip>
+                      </Tooltip> */}
 
                       <h1 className='text-2xl font-bold'></h1>
                       <button type="button" onClick={handleLogoutButton} className="bg-blue-400 text-white px-3 py-2 rounded" >Logout</button>

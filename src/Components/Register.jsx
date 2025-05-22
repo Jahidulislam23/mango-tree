@@ -1,8 +1,9 @@
 import React, { use, useEffect, useState } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 import Swal from 'sweetalert2';
 import { updateProfile } from 'firebase/auth';
+
 
 const Register = () => {
   const [name, setUsername] = useState("");
@@ -15,10 +16,7 @@ const Register = () => {
         const formData = new FormData(form)
         const {confirmPassword,email,password,...restFormData} = Object.fromEntries(formData.entries());
         // kaj vaki ase
-        // updateProfile(auth.currentUser,{name,photo})
-        // .then(()=>{
-        //               setUser({...user,name,photo})
-        //           })
+        
 
         if(password.length < 6){
              const Toast = Swal.mixin({
@@ -106,7 +104,8 @@ const Register = () => {
         .then(result=>{
             console.log(result.user);
             // const user = result.user;
-            
+            updateProfile(result.user,{displayName :name,photoURL:photo})
+            console.log(photo,name)
             const userProfile={
                 email,
                 ...restFormData,
@@ -150,7 +149,7 @@ const Register = () => {
     //   setUsername(localStorage.getItem("username") || "");
     //   setImageUrl(localStorage.getItem("imageUrl") || "");
     // }, []);
-
+    const navigate = useNavigate();
     return (
            <div className="flex flex-col  max-w-md p-6 rounded-md mx-auto mt-[100px] sm:p-10 bg-gray-100 text-black">
 	<div className="mb-8 text-center">
@@ -161,14 +160,14 @@ const Register = () => {
 		<div className="space-y-4">
 			<div>
 				<label htmlFor="fullname" className="block mb-2 text-sm">Full Name</label>
-				<input type="fullname" name="fullname" id="fullname" placeholder="fullname" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black" />
+				<input onChange={(e)=>setUsername(e.target.value)} type="fullname" name="fullname" id="fullname" placeholder="fullname" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black" />
 			</div>
             <div>
             <div className="flex justify-between mb-2">
 					<label htmlFor="photoURL" className="text-sm">Photo URL</label>
 					
 				</div>
-				<input type="photoURL" name="photoURL" id="photoURL" placeholder="photoURL" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black" />
+				<input onChange={(e)=>setImageUrl(e.target.value)} type="photoURL" name="photoURL" id="photoURL" placeholder="photoURL" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black" />
 			</div>
 			<div>
 				<label htmlFor="email" className="block mb-2 text-sm">Email address</label>
@@ -191,7 +190,7 @@ const Register = () => {
 		<div className="space-y-2">
 			<div>
 
-                <button type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 text-gray-50">Register</button>
+                <button onClick={()=>navigate("/home")} type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 text-gray-50">Register</button>
 			</div>
 			<p className="px-6 text-sm text-center dark:text-gray-600">Don't have an account yet?
 				<NavLink to='/login' rel="noopener noreferrer" href="#" className="hover:underline text-red-600">Log In</NavLink>

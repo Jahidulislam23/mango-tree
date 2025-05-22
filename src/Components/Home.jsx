@@ -7,7 +7,7 @@ import HomeSecondCard from './HomeSecondCard';
 
 const Home = () => {
     const data = useLoaderData()
-    console.log(data)
+    // console.log(data)
     return (
         <div>
             

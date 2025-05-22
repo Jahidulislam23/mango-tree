@@ -10,10 +10,13 @@ import Users from "../Components/Users";
 import Loader from "../Components/Loader"
 import PlantDetails from "../Components/PlantDetails";
 import UpdateMyPlant from "../Components/UpdateMyPlant";
+import ErrorCode from "../Components/ErrorCode";
+import PrivateRoute from "../context/PrivateRoute";
 const router= createBrowserRouter([
     {
         path:'/',
         Component:MainLayout,
+        errorElement:<ErrorCode></ErrorCode>,
         children:[
             {
                 path:'/home',
@@ -29,12 +32,14 @@ const router= createBrowserRouter([
             },
             {
                 path:'/addPlant',
-                Component:AddPlant,
+                // Component:AddPlant,
+                element:<PrivateRoute><AddPlant></AddPlant></PrivateRoute>
                 
             },
             {
                 path:'/myPlants',
-                Component:MyPlants,
+                // Component:MyPlants,
+                element:<PrivateRoute><MyPlants></MyPlants></PrivateRoute>
             },
             {
                 path:'/update/:id',

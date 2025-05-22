@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import {createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut} from 'firebase/auth';
+import {createUserWithEmailAndPassword, GithubAuthProvider, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut} from 'firebase/auth';
 import {auth} from '../firebase/firebase.init'
 const AuthProvider = ({children}) => {
     const provider = new GoogleAuthProvider()
@@ -25,6 +25,11 @@ const AuthProvider = ({children}) => {
         return signOut(auth)
         // setLoading(false)
     }
+    const githubProvider = new GithubAuthProvider();
+
+    const gitHubLogIn = () =>{
+        return signInWithPopup(auth,githubProvider)
+    } 
 
     useEffect(()=>{
 
@@ -44,7 +49,8 @@ const AuthProvider = ({children}) => {
         googleSignIn,
         setUser,
         user,
-        loading
+        loading,
+        gitHubLogIn
     }
 
     return (

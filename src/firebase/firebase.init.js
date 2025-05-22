@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBfv6bHO9tkuvz0yX-vkjWxhXPL8tcDV9Q",
-  authDomain: "mango-tree-store.firebaseapp.com",
-  projectId: "mango-tree-store",
-  storageBucket: "mango-tree-store.firebasestorage.app",
-  messagingSenderId: "295985309997",
-  appId: "1:295985309997:web:4bdea1930203e7f819cba4"
+  apiKey:import.meta.env.VITE_apiKey,
+  authDomain:import.meta.env.VITE_authDomain,
+  projectId:import.meta.env.VITE_projectId,
+  storageBucket:import.meta.env.VITE_storageBucket,
+  messagingSenderId:import.meta.env.VITE_messagingSenderId,
+  appId:import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase

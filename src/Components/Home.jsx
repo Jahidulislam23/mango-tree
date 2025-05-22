@@ -10,7 +10,7 @@ const Home = () => {
     // console.log(data)
     return (
         <div>
-            
+            {import.meta.env.VITE_NAME}
             <div className='py-6'>
                 <HomeSlider></HomeSlider>
             </div>

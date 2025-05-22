@@ -1,4 +1,4 @@
-import React, { use, useEffect, useState } from 'react';
+import React, { use, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 import Swal from 'sweetalert2';
@@ -15,7 +15,6 @@ const Register = () => {
         const form = e.target;
         const formData = new FormData(form)
         const {confirmPassword,email,password,...restFormData} = Object.fromEntries(formData.entries());
-        // kaj vaki ase
         
 
         if(password.length < 6){
@@ -91,12 +90,6 @@ const Register = () => {
                         });
           return
       }
-      
-        // const userProfile = {
-        //     email,
-        //     ...rest,
-        // }
-        // console.log(email,password,userProfile)
 
         // create user in the firebase
         createUser(email,password)
@@ -145,10 +138,7 @@ const Register = () => {
             console.log(error)
         })
     }
-    // useEffect(() => {
-    //   setUsername(localStorage.getItem("username") || "");
-    //   setImageUrl(localStorage.getItem("imageUrl") || "");
-    // }, []);
+
     const navigate = useNavigate();
     return (
            <div className="flex flex-col  max-w-md p-6 rounded-md mx-auto mt-[100px] sm:p-10 bg-gray-100 text-black">

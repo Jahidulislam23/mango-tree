@@ -1,6 +1,6 @@
 # 🌿 GreenNook - Your Personalized Plant Manager
 
-**Live URL:** [scintillating-sherbet-7146f8.netlify.app]
+**Live URL:** [sparkly-sprite-9ff8e3.netlify.app]
 
 GreenNook is a beautifully designed plant management web app that helps users track, organize, and learn about their plants. Whether you're managing a lush indoor jungle, a row of succulents, or a bonsai collection – GreenNook makes it easy and enjoyable.
 

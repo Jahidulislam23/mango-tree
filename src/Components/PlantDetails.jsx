@@ -4,13 +4,9 @@ import { useLoaderData } from "react-router";
 const PlantDetails = () => {
     const tree  =useLoaderData() 
     console.log(tree)
-  // const treeDetails = useLoaderData()
   return (
     <div>
       <div className="pt-9">
-        {/* {
-                    tree.map(tree=><PlanDetailsCard key={tree._id} tree={tree}></PlanDetailsCard>)
-                } */}
         <div className="card bg-base-100 mx-auto justify-center w-96 shadow-sm ">
           <figure>
             <img
@@ -19,9 +15,7 @@ const PlantDetails = () => {
             />
           </figure>
           <div className="card-body">
-            <h2>
-               plan name:{tree.plan}
-            </h2>
+            <h2>plan name:{tree.plan}</h2>
             <h3>watering:{tree.watering}</h3>
             <h3>
               description:{tree.description}

@@ -59,11 +59,80 @@ const LogIn = () => {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
-    console.log(email, password);
+    if (password.length < 6) {
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            },
+          });
+          Toast.fire({
+            icon: "error",
+            title: "passWord must be euqal or greater then 6",
+          });
+          return;
+        }
+    
+        if (!/[a-z]/.test(password)) {
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            },
+          });
+          Toast.fire({
+            icon: "error",
+            title: "password must be contain lest one lower case letter",
+          });
+          return;
+        }
+        if (!/[A-Z]/.test(password)) {
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            },
+          });
+          Toast.fire({
+            icon: "error",
+            title: "password must be contain lest one upper case letter",
+          });
+          return;
+        }
     // firebase login
     loginUser(email, password)
       .then((result) => {
         console.log(result.user);
+        const Toast = Swal.mixin({
+                              toast: true,
+                              position: "top-end",
+                              showConfirmButton: false,
+                              timer: 3000,
+                              timerProgressBar: true,
+                              didOpen: (toast) => {
+                                toast.onmouseenter = Swal.stopTimer;
+                                toast.onmouseleave = Swal.resumeTimer;
+                              },
+                            });
+                            Toast.fire({
+                              icon: "success",
+                              title: "login successfully",
+                            });
         const loginInfo = {
           email,
           lastSignInTime: result?.user?.lastSignInTime,
@@ -104,6 +173,7 @@ const LogIn = () => {
               id="email"
               placeholder="leroy@jenkins.com"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
+              required
             />
           </div>
           <div className="space-y-2">
@@ -111,20 +181,14 @@ const LogIn = () => {
               <label htmlFor="password" className="text-sm">
                 Password
               </label>
-              <a
-                rel="noopener noreferrer"
-                href="#"
-                className="text-xs hover:underline dark:text-gray-600"
-              >
-                Forgot password?
-              </a>
             </div>
             <input
               type="password"
               name="password"
               id="password"
-              placeholder="*****"
+              placeholder="password"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
+              required
             />
           </div>
         </div>

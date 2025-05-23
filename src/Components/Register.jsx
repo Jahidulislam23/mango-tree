@@ -8,7 +8,7 @@ const Register = () => {
   const [name, setUsername] = useState("");
   const [photo, setImageUrl] = useState("");
 
-  const { createUser } = use(AuthContext);
+  const { createUser ,handleLogOut} = use(AuthContext);
   const handleRegister = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -114,6 +114,7 @@ const Register = () => {
           .then((res) => res.json())
           .then((data) => {
             if (data.insertedId) {
+              handleLogOut()
               const Toast = Swal.mixin({
                 toast: true,
                 position: "top-end",
@@ -157,6 +158,7 @@ const Register = () => {
               id="fullname"
               placeholder="fullname"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black"
+              required
             />
           </div>
           <div>
@@ -172,6 +174,7 @@ const Register = () => {
               id="photoURL"
               placeholder="photoURL"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black"
+              required
             />
           </div>
           <div>
@@ -184,6 +187,7 @@ const Register = () => {
               id="email"
               placeholder="email"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black"
+              required
             />
           </div>
           <div>
@@ -198,12 +202,12 @@ const Register = () => {
               id="password"
               placeholder="password"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black"
+              required
             />
           </div>
           <div>
             <div className="flex justify-between mb-2">
               <label htmlFor="confirmPassword" className="text-sm">
-                {" "}
                 confirm Password
               </label>
             </div>
@@ -213,6 +217,7 @@ const Register = () => {
               id="confirmPassword"
               placeholder="confirmPassword"
               className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 text-black"
+              required
             />
           </div>
         </div>

@@ -4,9 +4,6 @@ import Swal from "sweetalert2";
 
 const UpdateMyPlant = () => {
   const { _id, photo, plan, description, health } = useLoaderData();
-
-  // const plant = useLoaderData();
-  // console.log(plant)
   const handleUpdateTree = (e) => {
     e.preventDefault();
     const form = e.target;

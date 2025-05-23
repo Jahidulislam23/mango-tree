@@ -11,58 +11,6 @@ const AddPlant = () => {
   const [category, setCategory] = useState();
   const [careLevel, setCareLevel] = useState();
   console.log(careLevel);
-  // const handleSort = (type) => {
-  //     setSort(type)
-  //     if(type==="himsagar tree"){
-  //         const sortedByPage = [...readList].sort((a,b)=>a.totalPages-b.totalPages)
-  //         setReadList(sortedByPage)
-  //     }
-  //     if(type==="langra tree"){
-  //         const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
-  //         setReadList(sortByRatings)
-  //     }
-  //     if(type==="fazli tree"){
-  //         const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
-  //         setReadList(sortByRatings)
-  //     }
-  //     if(type==="marapali tree"){
-  //         const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
-  //         setReadList(sortByRatings)
-  //     }
-  //     if(type==="gopalbhog tree"){
-  //         const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
-  //         setReadList(sortByRatings)
-  //     }
-  //     if(type==="lakshmanbhog tree"){
-  //         const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
-  //         setReadList(sortByRatings)
-  //     }
-  //     if(type==="ashwina tree"){
-  //         const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
-  //         setReadList(sortByRatings)
-  //     }
-  //     if(type==="banganapali tree"){
-  //         const sortByRatings = [...readList].sort((a,b)=>a.rating-b.rating);
-  //         setReadList(sortByRatings)
-  //     }
-  // }
-  // const handleSortTree = (type)=>{
-  //     setSorts(type)
-  //     if(type==="easy"){
-  //         const sortedByPage = [...readLists].sort((a,b)=>a.totalPages-b.totalPages)
-  //         setReadLists(sortedByPage)
-  //     }
-  //     if(type==="moderate"){
-  //         const sortedByPage = [...readLists].sort((a,b)=>a.totalPages-b.totalPages)
-  //         setReadLists(sortedByPage)
-  //     }
-  //     if(type==="difficult"){
-  //         const sortedByPage = [...readLists].sort((a,b)=>a.totalPages-b.totalPages)
-  //         setReadLists(sortedByPage)
-  //     }
-
-  // }
-
   const handleAddTree = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -120,8 +68,6 @@ const AddPlant = () => {
             />
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
-            {/* <label className="label">Category</label>
-                <input type="text" name='category' className="input w-full" placeholder="Category" /> */}
             <label className="label">Category</label>
             <select
               onChange={(e) => setCategory(e.target.value)}
@@ -141,19 +87,6 @@ const AddPlant = () => {
               <option value="ashwina tree">ashwina tree</option>
               <option value="banganapali tree">banganapali tree</option>
             </select>
-            {/* <details className="dropdown">
-                <summary className="btn w-full">Mango Tree:{sort}</summary>
-                    <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                    <li><a onClick={()=>handleSort('himsagar tree')}></a></li>
-                        <li><a onClick={()=>handleSort('langra tree')}></a></li>
-                    <li><a onClick={()=>handleSort('fazli tree')}></a></li>
-                        <li><a onClick={()=>handleSort('marapali tree')}></a></li>
-                    <li><a onClick={()=>handleSort('gopalbhog tree')}></a></li>
-                        <li><a onClick={()=>handleSort('lakshmanbhog tree')}></a></li>
-                    <li><a onClick={()=>handleSort('ashwina tree')}></a></li>
-                        <li><a onClick={()=>handleSort('banganapali tree')}>banganapali tree</a></li>
-                    </ul>
-                </details> */}
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             <label className="label">Description</label>
@@ -179,14 +112,6 @@ const AddPlant = () => {
               <option value="moderate">moderate</option>
               <option value="difficult">difficult</option>
             </select>
-            {/* <details className="dropdown">
-                <summary className="btn w-full">Mango Tree:{sorts}</summary>
-                    <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                    <li><a onClick={()=>handleSortTree('easy')}></a></li>
-                    <li><a onClick={()=>handleSortTree('moderate')}></a></li>
-                    <li><a onClick={()=>handleSortTree('difficult')}></a></li>
-                    </ul>
-                </details>             */}
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             <label className="label">Watering Frequency</label>
@@ -216,7 +141,6 @@ const AddPlant = () => {
           </fieldset>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box  border p-4">
             <label className="label">Last Watered Date</label>
-            {/* <input type="text" name='last' className="input w-full" placeholder="Last Watered Date" /> */}
             <DatePicker
               className="w-full fieldset bg-base-200 border-base-300 rounded-box  border p-2"
               selected={startDateTime}

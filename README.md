@@ -24,3 +24,12 @@ GreenNook is a beautifully designed plant management web app that helps users tr
   - React Tooltip for enhanced interactivity.
 
 ---
+
+## 🚀 Tech Stack
+
+- **Frontend:** React, React Router DOM, Tailwind CSS, Lottie React, Date-fns, React Tooltip
+- **Backend:** Express.js, MongoDB, dotenv, CORS
+- **Authentication:** Firebase Authentication (Email/Password, Google, GitHub)
+- **Deployment:** Vercel (Client) & Render (Server)
+
+---

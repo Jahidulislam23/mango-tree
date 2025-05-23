@@ -56,3 +56,9 @@ Sensitive data such as Firebase API keys and MongoDB URIs are securely stored us
 - `/server` - Express server with API endpoints and MongoDB integration.
 
 ---
+
+## 🧠 Inspiration
+
+The design is inspired by top-rated UI templates on ThemeForest and adapted into a unique plant-care aesthetic.
+
+---

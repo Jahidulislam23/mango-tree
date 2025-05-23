@@ -71,7 +71,7 @@ const {user} = use(AuthContext)
             <li>
               <NavLink
                 className={({ isActive }) => (isActive ? " text-blue-500" : "")}
-                to="/home"
+                to="/"
               >
                 Home
               </NavLink>
@@ -110,7 +110,7 @@ const {user} = use(AuthContext)
           <li>
               <NavLink
                 className={({ isActive }) => (isActive ? " text-blue-500" : "")}
-                to="/home"
+                to="/"
               >
                 Home
               </NavLink>
@@ -143,9 +143,9 @@ const {user} = use(AuthContext)
       </div>
       <div className="navbar-end gap-3">
         {
-                    isUserExist ? <>   <div className="dropdown ">
-                    <div tabIndex={0} className="pl-26">
-                    <img src= {user?.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full tooltip" data-tip={user?.email} />
+                    isUserExist ? <>   <div className="dropdown">
+                    <div tabIndex={0} data-tip={user?.email} className="pl-26 tooltip tooltip-left">
+                    <img src= {user?.photoURL} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full "  />
                     </div>
                     <ul
                       tabIndex={0}

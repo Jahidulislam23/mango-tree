@@ -9,7 +9,7 @@ const Register = () => {
   const [name, setUsername] = useState("");
     const [photo, setImageUrl] = useState("");
 
-    const {createUser,user,setUser} = use(AuthContext)
+    const {createUser} = use(AuthContext)
     const handleRegister = e =>{
         e.preventDefault();
         const form = e.target;
@@ -131,7 +131,7 @@ const Register = () => {
             icon: "success",
             title: "register successfully"
             });
-                }
+            }
             })
         })
         .catch(error=>{
@@ -180,7 +180,7 @@ const Register = () => {
 		<div className="space-y-2">
 			<div>
 
-                <button onClick={()=>navigate("/home")} type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 text-gray-50">Register</button>
+                <button onClick={()=>navigate("/")} type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 text-gray-50">Register</button>
 			</div>
 			<p className="px-6 text-sm text-center dark:text-gray-600">Don't have an account yet?
 				<NavLink to='/login' rel="noopener noreferrer" href="#" className="hover:underline text-red-600">Log In</NavLink>

@@ -19,9 +19,9 @@ const router= createBrowserRouter([
         errorElement:<ErrorCode></ErrorCode>,
         children:[
             {
-                path:'/home',
+                path:'/',
                 Component:Home,
-                loader:()=>fetch('http://localhost:5000/mango'),
+                loader:()=>fetch('http://localhost:5000/homeMango'),
                 hydrateFallbackElement:<Loader></Loader>,
             },
             {

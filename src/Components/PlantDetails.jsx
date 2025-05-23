@@ -19,14 +19,14 @@ const PlantDetails = () => {
             />
           </figure>
           <div className="card-body">
-            <h2 className="">
+            <h2>
                plan name:{tree.plan}
-              <h3>watering:{tree.watering}</h3>
             </h2>
+            <h3>watering:{tree.watering}</h3>
             <h3>
               description:{tree.description}
             </h3>
-            <div className="">
+            <div>
             <h3>health:{tree.health}</h3>
             <h3>email:{tree.email}</h3>
             <h3>Name{tree.name}</h3>
@@ -34,7 +34,7 @@ const PlantDetails = () => {
                 <h4>startDate:{tree.startDate}</h4>
             <h4>setStartDate:{tree.setStartDate}</h4>
             <h4>Category:{tree.Category}</h4>
-            <h4>CareLevel:{tree.CareLevel}</h4>
+            <h4>CareLevel:{tree.careLevel}</h4>
             </div>
             </div>
           </div>

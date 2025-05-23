@@ -22,7 +22,7 @@ const ErrorCode = () => {
             404 - Page Not Found
           </h1>
           <p className="text-3xl pt-5 pb-5 font-bold">page loading .......</p>
-          <NavLink to="/home">
+          <NavLink to="/">
             <button className="btn hover:bg-blue-500 pt-5 pb-5 rounded-2xl w-full">
               return to home page
             </button>

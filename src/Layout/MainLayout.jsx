@@ -6,7 +6,9 @@ import Footer from '../Components/Footer';
 const MainLayout = () => {
     return (
         <div>
-            <Navbar></Navbar>
+            <div className='px-10'>
+                <Navbar></Navbar>
+            </div>
             <div className='max-w-7xl mx-auto pb-4'>
                 <Outlet></Outlet>
             </div>

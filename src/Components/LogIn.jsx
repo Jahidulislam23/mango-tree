@@ -1,6 +1,7 @@
 import React, { use } from "react";
 import { NavLink } from "react-router";
 import { AuthContext } from "../context/AuthContext";
+import Swal from "sweetalert2";
 
 const LogIn = () => {
     const {loginUser,googleSignIn,gitHubLogIn} = use(AuthContext)
@@ -9,6 +10,21 @@ const LogIn = () => {
       .then(result=>{
         const user = result.user
         console.log(user)
+        const Toast = Swal.mixin({
+                    toast: true,
+                    position: "top-end",
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                    didOpen: (toast) => {
+                        toast.onmouseenter = Swal.stopTimer;
+                        toast.onmouseleave = Swal.resumeTimer;
+                    }
+                    });
+                    Toast.fire({
+                    icon: "success",
+                    title: "Giuhub login successfully"
+                    });
       })
       .catch(error=>{
         console.log(error)
@@ -18,6 +34,21 @@ const LogIn = () => {
         googleSignIn()
         .then(result=>{
             console.log(result)
+            const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 3000,
+                        timerProgressBar: true,
+                        didOpen: (toast) => {
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+                        }
+                        });
+                        Toast.fire({
+                        icon: "success",
+                        title: "Google login successfully"
+                        });
         })
         .catch(error=>{
             console.log(error)

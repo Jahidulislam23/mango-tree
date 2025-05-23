@@ -1,15 +1,15 @@
 import React from "react";
 import { Link } from "react-router";
 
-const AddPlantCard = ({trees}) => {
-    const{_id,photo,plan,watering}= trees;
+const AddPlantCard = ({trees,index}) => {
+    const{_id,photo,plan,watering,startDate}= trees;
   return (
 
 
 
   <tr>
             <th>
-              
+              {index+1}
             </th>
             <td>
               <div className="flex items-center gap-3">
@@ -31,6 +31,7 @@ const AddPlantCard = ({trees}) => {
               {plan}
             </td>
             <td>{watering}</td>
+            <td>{startDate}</td>
             <th>
               <Link to={`/plant/${_id}`}><button className="btn  hover:bg-blue-500">View Details</button></Link>
             </th>

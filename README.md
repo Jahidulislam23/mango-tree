@@ -27,9 +27,25 @@ GreenNook is a beautifully designed plant management web app that helps users tr
 
 ## 🚀 Tech Stack
 
-- **Frontend:** React, React Router DOM, Tailwind CSS, Lottie React, Date-fns, React Tooltip
+- **Frontend:** 
+- React JS
+- React Router DOM
+- Firebase Auth
+- Tailwind CSS
+- SwiperJS (for Slider/Carousel)
+- sweetAlear
+- React Icons
+ - Lottie React 
+ - Date-fns 
+ - React Tooltip
+ - daiay UI
 - **Backend:** Express.js, MongoDB, dotenv, CORS
 - **Authentication:** Firebase Authentication (Email/Password, Google, GitHub)
 - **Deployment:** Vercel (Client) & Render (Server)
+
+---
+## 🔐 Environment Variables
+
+Sensitive data such as Firebase API keys and MongoDB URIs are securely stored using `.env` files (never exposed in public repos).
 
 ---

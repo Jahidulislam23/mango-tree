@@ -4,88 +4,88 @@ import { AuthContext } from "../context/AuthContext";
 import Swal from "sweetalert2";
 
 const LogIn = () => {
-    const {loginUser,googleSignIn,gitHubLogIn} = use(AuthContext)
-    const handleGithubLogIn = () =>{
-      gitHubLogIn()
-      .then(result=>{
-        const user = result.user
-        console.log(user)
+  const { loginUser, googleSignIn, gitHubLogIn } = use(AuthContext);
+  const handleGithubLogIn = () => {
+    gitHubLogIn()
+      .then((result) => {
+        const user = result.user;
+        console.log(user);
         const Toast = Swal.mixin({
-                    toast: true,
-                    position: "top-end",
-                    showConfirmButton: false,
-                    timer: 3000,
-                    timerProgressBar: true,
-                    didOpen: (toast) => {
-                        toast.onmouseenter = Swal.stopTimer;
-                        toast.onmouseleave = Swal.resumeTimer;
-                    }
-                    });
-                    Toast.fire({
-                    icon: "success",
-                    title: "Giuhub login successfully"
-                    });
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          },
+        });
+        Toast.fire({
+          icon: "success",
+          title: "Giuhub login successfully",
+        });
       })
-      .catch(error=>{
-        console.log(error)
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const handleGoogleSignIn = () => {
+    googleSignIn()
+      .then((result) => {
+        console.log(result);
+        const Toast = Swal.mixin({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          },
+        });
+        Toast.fire({
+          icon: "success",
+          title: "Google login successfully",
+        });
       })
-    }
-    const handleGoogleSignIn = () =>{
-        googleSignIn()
-        .then(result=>{
-            console.log(result)
-            const Toast = Swal.mixin({
-                        toast: true,
-                        position: "top-end",
-                        showConfirmButton: false,
-                        timer: 3000,
-                        timerProgressBar: true,
-                        didOpen: (toast) => {
-                            toast.onmouseenter = Swal.stopTimer;
-                            toast.onmouseleave = Swal.resumeTimer;
-                        }
-                        });
-                        Toast.fire({
-                        icon: "success",
-                        title: "Google login successfully"
-                        });
-        })
-        .catch(error=>{
-            console.log(error)
-        })
-    }
-    const handleLogin = e => {
-        e.preventDefault()
-        const form = e.target;
-        const email = form.email.value;
-        const password = form.password.value;
-        console.log(email,password)
-        // firebase login 
-        loginUser(email,password)
-        .then(result=>{
-            console.log(result.user)
-            const loginInfo = {
-                email,
-                lastSignInTime:result?.user?.lastSignInTime
-            }
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+    console.log(email, password);
+    // firebase login
+    loginUser(email, password)
+      .then((result) => {
+        console.log(result.user);
+        const loginInfo = {
+          email,
+          lastSignInTime: result?.user?.lastSignInTime,
+        };
 
-            // update user to the firebase
-            fetch('http://localhost:5000/users',{
-                method:'PATCH',
-                headers:{
-                    'content-type':'application/json'
-                },
-                body:JSON.stringify(loginInfo)
-            })
-            .then(res=>res.json())
-            .then(data=>{
-                console.log('after update',data)
-            })
+        // update user to the firebase
+        fetch("https://mango-tree-server.vercel.app/users", {
+          method: "PATCH",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(loginInfo),
         })
-        .catch(error=>{
-            console.log(error)
-        })
-    }
+          .then((res) => res.json())
+          .then((data) => {
+            console.log("after update", data);
+          });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   return (
     <div className="w-full max-w-md p-4 rounded-md mx-auto mt-[50px] shadow sm:p-8 bg-gray-100 text-gray-800">
       <h2 className="mb-3 text-3xl font-semibold text-center">

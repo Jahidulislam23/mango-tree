@@ -16,14 +16,14 @@ const Users = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:5000/users/${id}`, {
+        fetch(`https://mango-tree-server.vercel.app/users/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
           .then((data) => {
             if (data.deletedCount) {
-                const remainingUser = users.filter(user=>user._id !== id);
-                setUsers(remainingUser)
+              const remainingUser = users.filter((user) => user._id !== id);
+              setUsers(remainingUser);
               Swal.fire({
                 title: "Deleted!",
                 text: "Your file has been deleted.",

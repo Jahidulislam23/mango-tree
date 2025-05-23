@@ -8,17 +8,15 @@ const AllPlants = () => {
   // const [search,setSearch] =useState("")
   // const []=
 
-  const handleSort = () =>{
-
-    fetch(`http://localhost:5000/mango`)
-    .then(res=>res.json())
-    .then(data=>{
-      console.log(data)
-    })
-
-  }
+  const handleSort = () => {
+    fetch(`https://mango-tree-server.vercel.app/mango`)
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data);
+      });
+  };
   // useEffect(()=>{
-  //   fetch(`http://localhost:5000/mango?searchParam=${search}`)
+  //   fetch(`https://mango-tree-server.vercel.app/mango?searchParam=${search}`)
   //   .then(res=>res.json())
   //   .then(data=> setSearchData(data))
   // },[search])
@@ -31,13 +29,17 @@ const AllPlants = () => {
         <fieldset className="fieldset bg-base-200 border-base-300 rounded-box mx-auto justify-center  border p-4">
           <div className="join">
             <button>sort by</button>
-            <select onClick={handleSort} className="input input-bordered w-full" name="careLevel" id="day">
-              
-                    <option value=""></option>
-                <option value="easy">easy</option>
-                <option value="moderate">moderate</option>
-                <option value="difficult">difficult</option>
-              </select>
+            <select
+              onClick={handleSort}
+              className="input input-bordered w-full"
+              name="careLevel"
+              id="day"
+            >
+              <option value=""></option>
+              <option value="easy">easy</option>
+              <option value="moderate">moderate</option>
+              <option value="difficult">difficult</option>
+            </select>
           </div>
         </fieldset>
       </div>
